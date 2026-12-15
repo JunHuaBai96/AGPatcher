@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ag-patcher"
+version = "2.0.0"
+description = "Universal patcher for Antigravity App, IDE, CLI and VS Code extension"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-or-later"}
+
+[project.scripts]
+ag-patcher = "ag_patcher.__main__:main"
