@@ -99,3 +99,11 @@ python -m unittest discover -s tests -v
 ## Лицензия
 
 Проект распространяется под лицензией **GNU GPL v3.0** — подробности в файле [LICENSE](LICENSE).
+
+---
+
+## Поддержать проект
+
+Если инструмент оказался полезен:
+- **USDT (TON):** `UQDpgPWBsoRrKDh8IYR0Y3G1KkPkhQ6aXCGeJMO9wjojchkB`
+- **USDT (TRC20):** `TULPxAHKiPVCijoh2KvbAgj5HToX3z7Z6M`
