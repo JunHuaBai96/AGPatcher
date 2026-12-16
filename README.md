@@ -3,92 +3,92 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPLv3-18181B?style=flat-square)
-![Version](https://img.shields.io/badge/Version-2.0.0-238636?style=flat-square)
+![Version](https://img.shields.io/badge/Version-3.0.0-238636?style=flat-square)
 
-> **English Summary:** Universal GUI & CLI patcher for Antigravity products (App 2.0, IDE, CLI, and VS Code Extension) written in Python (`tkinter` + `Pillow`). Supports automatic target detection, safe `.bak` backups and one-click restore, JSON output for automation, and self-updating via GitHub Releases with SHA-256 verification.
+> **简介**：通用补丁工具，同时提供 GUI 与 CLI，用于 **Antigravity** 系列产品（App 2.0、IDE、CLI 与 VS Code 扩展）。基于 Python（`tkinter` + `Pillow`）编写，支持自动检测目标组件、修改前自动生成 `.bak` 备份、一键还原、面向自动化的 JSON 输出，以及通过 GitHub Releases 进行带 SHA-256 校验的自更新。
 
-Универсальный патчер с GUI и CLI для обхода локальных проверок в продуктах **Antigravity**. Автоматически находит установленные компоненты, создаёт резервные копии перед изменением и поддерживает безопасный откат.
+本项目 fork 自 [florichdev/AGPatcher](https://github.com/florichdev/AGPatcher)，当前发布版本 3.0.0。工具会自动查找已安装的组件，修改前创建备份，并支持安全回滚。
 
 ---
 
-## Поддерживаемые продукты
+## 支持的产品
 
-| Продукт | Целевые компоненты | Версии |
+| 产品 | 目标组件 | 版本 |
 |---|---|---|
 | **Antigravity App (2.0)** | `language_server` | `2.0` / `2.40+` / `2.41+` |
-| **Antigravity IDE** | `main.js` + встроенный `agy.exe` + загрузчик | `2.10.0+` |
+| **Antigravity IDE** | `main.js` + 内置 `agy.exe` + 加载器 | `2.10.0+` |
 | **Antigravity CLI** | `agy` / `antigravity` | `1.5.31+` |
-| **VS Code Extension** | `extension.js` + `agy` | Актуальные сборки |
+| **VS Code 扩展** | `extension.js` + `agy` | 最新版本 |
 
 ---
 
-## Особенности интерфейса (GUI)
+## GUI 界面特性
 
-- **Тёмная тема** в стиле GitHub Dark (`#0F1117` / `#161B22`) со шрифтами `Montserrat` и иконками `Font Awesome`.
-- **Автопоиск и ручной выбор путей:** отображение статуса каждого продукта (`Патч применён`, `Патч не применён`, `Применён частично`, `Не найдено`) и кнопка выбора папки/файла вручную.
-- **Патч и откат в один клик:** применение патча ко всем найденным продуктам или выборочно, а также полное восстановление из резервных копий.
-- **Автообновление:** встроенная проверка новых версий через GitHub Releases (`florichdev/AGPatcher`) с проверкой `SHA-256` перед загрузкой.
-- **Сверка с актуальными версиями Google:** проверка `antigravity.google/docs/changelog/`.
+- **暗色主题**：GitHub Dark 风格（`#0F1117` / `#161B22`），`Montserrat` 字体 + Font Awesome 图标。
+- **自动搜索与手动选择路径**：显示每个产品的状态（`已打补丁`、`未打补丁`、`部分应用`、`未找到`），并可手动选择文件夹/文件。
+- **一键打补丁与还原**：可对所有找到的产品或选择性应用补丁，并支持从备份完整恢复。
+- **自动更新**：内置通过 GitHub Releases 检查新版本（指向 `JunHuaBai96/AGPatcher`），下载前校验 SHA-256。
+- **与 Google 最新版本对齐**：检查 `antigravity.google/docs/changelog/`。
 
 ---
 
-## Установка и запуск
+## 安装与运行
 
-### 1. Готовый EXE (рекомендуется)
-Скачайте `AGPatcher.exe` из раздела [Releases](https://github.com/florichdev/AGPatcher/releases) и запустите от имени администратора (если целевые файлы находятся в защищённых системных каталогах).
+### 1. 现成 EXE（推荐）
+从 [Releases](https://github.com/JunHuaBai96/AGPatcher/releases) 下载 `AGPatch-3.0.0-Windows-x64.exe`，并以管理员身份运行（当目标文件位于受保护的系统目录时需要）。
 
-### 2. Запуск из исходников
-Требуется **Python 3.10+** и установленный пакет `Pillow` (для GUI):
+### 2. 从源码运行
+需要 **Python 3.10+** 和 `Pillow`（GUI 依赖）：
 
 ```bash
-git clone https://github.com/florichdev/AGPatcher.git
+git clone https://github.com/JunHuaBai96/AGPatcher.git
 cd AGPatcher
 pip install pillow
 python -m ag_patcher
 ```
 
-### 3. Сборка `dist/AGPatcher.exe`
-Требуется `PyInstaller` (`pip install pyinstaller pillow`):
+### 3. 自行构建 `dist/AGPatcher.exe`
+需要 `PyInstaller`（`pip install pyinstaller pillow`）：
 
 ```powershell
 .\build_exe.ps1
 ```
 
-Собранный исполняемый файл появится по пути `dist/AGPatcher.exe`.
+生成的可执行文件位于 `dist/AGPatcher.exe`。
 
 ---
 
-## CLI-режим и флаги
+## CLI 模式与参数
 
-При запуске без аргументов открывается графический интерфейс. Для работы в консоли доступны команды и флаги:
+不带参数运行时打开图形界面。控制台模式可用命令和参数：
 
 ```bash
-# Интерактивное консольное меню
+# 交互式控制台菜单
 python -m ag_patcher --cli
 
-# Проверить статус всех продуктов
+# 检查所有产品状态
 python -m ag_patcher check
 
-# Применить патч ко всем найденным продуктам
+# 对所有找到的产品应用补丁
 python -m ag_patcher patch
 
-# Восстановить исходные файлы из бэкапов
+# 从备份恢复原始文件
 python -m ag_patcher restore
 ```
 
-Дополнительные параметры:
-- `--target {ide,manager,cli,vscode}` — выбрать конкретный продукт вместо проверки всех сразу.
-- `--path "<путь>"` — указать путь к файлу или папке установки вручную.
-- `--json` — вывести результат в формате JSON (удобно для скриптов и CI).
+附加参数：
+- `--target {ide,manager,cli,vscode}` — 指定具体产品，而非检查全部。
+- `--path "<路径>"` — 手动指定文件或安装目录路径。
+- `--json` — 以 JSON 格式输出结果（便于脚本与 CI 使用）。
 
-Пример точечной проверки в JSON:
+JSON 单点检查示例：
 ```bash
 python -m ag_patcher check --target ide --json
 ```
 
 ---
 
-## Тестирование
+## 测试
 
 ```bash
 python -m unittest discover -s tests -v
@@ -96,14 +96,14 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Лицензия
+## 许可证
 
-Проект распространяется под лицензией **GNU GPL v3.0** — подробности в файле [LICENSE](LICENSE).
+本项目基于 **GNU GPL v3.0** 发布 — 详见 [LICENSE](LICENSE)。
 
 ---
 
-## Поддержать проект
+## 支持项目
 
-Если инструмент оказался полезен:
+如果这个工具对你有帮助：
 - **USDT (TON):** `UQDpgPWBsoRrKDh8IYR0Y3G1KkPkhQ6aXCGeJMO9wjojchkB`
 - **USDT (TRC20):** `TULPxAHKiPVCijoh2KvbAgj5HToX3z7Z6M`
